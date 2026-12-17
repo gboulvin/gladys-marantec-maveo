@@ -1,12 +1,12 @@
 # Marantec maveo
 
-Portes de garage Marantec
-
-_Intégration Marantec maveo pour Gladys Assistant._
+Control your Marantec maveo garage doors (open, close, stop, light) from Gladys, through the Marantec cloud.
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
 > Status: in development. Follow the progress in the [issues](https://github.com/gboulvin/gladys-marantec-maveo/issues).
+>
+> **Known gap:** the maveo cloud has no public API (the community reverse-engineered it: Cognito login, then MQTT over WebSocket to AWS IoT signed with SigV4). The devices, scenes and widget are complete and tested against a fake transport (`src/maveo.js`, `createFleet(transport)`), but the real network transport is not written yet: until it is, the integration reports "connection failed" in Gladys.
 
 ## Install
 
