@@ -3,147 +3,258 @@
   "type": "device",
   "name": "Marantec maveo",
   "description": {
-    "en": "Portes de garage Marantec",
-    "fr": "Intégration Marantec maveo pour Gladys Assistant.",
-    "de": "Marantec maveo-Integration für Gladys Assistant.",
-    "es": "Integración de Marantec maveo para Gladys Assistant."
+    "en": "Control your Marantec maveo garage doors from Gladys",
+    "fr": "Pilotez vos portes de garage Marantec maveo depuis Gladys",
+    "de": "Steuern Sie Ihre Marantec maveo Garagentore mit Gladys",
+    "es": "Controle sus puertas de garaje Marantec maveo con Gladys"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-marantec-maveo:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-marantec-maveo/main/cover.png",
   "categories": ["security"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with the account you use in the maveo app. The doors are reached through the Marantec cloud.",
+        "fr": "Connectez-vous avec le compte de l'application maveo. Les portes sont jointes via le cloud Marantec.",
+        "de": "Melden Sie sich mit dem Konto der maveo-App an. Die Tore werden über die Marantec-Cloud erreicht.",
+        "es": "Inicie sesión con la cuenta de la aplicación maveo. Las puertas se alcanzan a través de la nube de Marantec."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.fr",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
+      "key": "region",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+      "label": {
+        "en": "Region",
+        "fr": "Région",
+        "de": "Region",
+        "es": "Región"
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
-    }
-  ],
-  "actions": [
-    {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
+      "default": "eu",
+      "options": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "value": "eu",
+          "label": {
+            "en": "Europe",
+            "fr": "Europe",
+            "de": "Europa",
+            "es": "Europa"
+          }
+        },
+        {
+          "value": "us",
+          "label": {
+            "en": "United States",
+            "fr": "États-Unis",
+            "de": "USA",
+            "es": "Estados Unidos"
+          }
         }
       ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "door_state_changed",
+      "label": {
+        "en": "Garage door state changed",
+        "fr": "État de la porte de garage modifié",
+        "de": "Garagentor-Zustand geändert",
+        "es": "Estado de la puerta de garaje modificado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A garage door opened, closed, started moving or stopped.",
+        "fr": "Une porte de garage s'ouvre, se ferme, bouge ou s'arrête.",
+        "de": "Ein Garagentor wurde geöffnet, geschlossen, bewegt oder gestoppt.",
+        "es": "Una puerta de garaje se abre, se cierra, se mueve o se detiene."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Garage door",
+            "fr": "Porte de garage",
+            "de": "Garagentor",
+            "es": "Puerta de garaje"
+          }
         },
         {
-          "key": "target",
+          "key": "state",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "open",
+              "label": {
+                "en": "Open",
+                "fr": "Ouverte",
+                "de": "Offen",
+                "es": "Abierta"
+              }
+            },
+            {
+              "value": "closed",
+              "label": {
+                "en": "Closed",
+                "fr": "Fermée",
+                "de": "Geschlossen",
+                "es": "Cerrada"
+              }
+            },
+            {
+              "value": "opening",
+              "label": {
+                "en": "Opening",
+                "fr": "En ouverture",
+                "de": "Öffnet",
+                "es": "Abriendo"
+              }
+            },
+            {
+              "value": "closing",
+              "label": {
+                "en": "Closing",
+                "fr": "En fermeture",
+                "de": "Schließt",
+                "es": "Cerrando"
+              }
+            },
+            {
+              "value": "stopped",
+              "label": {
+                "en": "Stopped",
+                "fr": "Arrêtée",
+                "de": "Gestoppt",
+                "es": "Detenida"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          }
+        },
+        {
+          "key": "door_name",
+          "type": "string",
+          "label": {
+            "en": "Door name",
+            "fr": "Nom de la porte",
+            "de": "Name des Tores",
+            "es": "Nombre de la puerta"
+          }
+        }
+      ]
+    },
+    {
+      "key": "door_offline",
+      "label": {
+        "en": "Garage door offline",
+        "fr": "Porte de garage hors ligne",
+        "de": "Garagentor offline",
+        "es": "Puerta de garaje sin conexión"
+      },
+      "description": {
+        "en": "A garage door is no longer reachable through the cloud.",
+        "fr": "Une porte de garage n'est plus joignable via le cloud.",
+        "de": "Ein Garagentor ist über die Cloud nicht mehr erreichbar.",
+        "es": "Una puerta de garaje ya no es accesible a través de la nube."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Garage door",
+            "fr": "Porte de garage",
+            "de": "Garagentor",
+            "es": "Puerta de garaje"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "door_name",
+          "type": "string",
+          "label": {
+            "en": "Door name",
+            "fr": "Nom de la porte",
+            "de": "Name des Tores",
+            "es": "Nombre de la puerta"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "open_door",
+      "label": {
+        "en": "Open a garage door",
+        "fr": "Ouvrir une porte de garage",
+        "de": "Garagentor öffnen",
+        "es": "Abrir una puerta de garaje"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Sends the open command to the chosen door.",
+        "fr": "Envoie l'ordre d'ouverture à la porte choisie.",
+        "de": "Sendet den Öffnen-Befehl an das gewählte Tor.",
+        "es": "Envía la orden de apertura a la puerta elegida."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -151,28 +262,203 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Garage door",
+            "fr": "Porte de garage",
+            "de": "Garagentor",
+            "es": "Puerta de garaje"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "sent",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "close_door",
+      "label": {
+        "en": "Close a garage door",
+        "fr": "Fermer une porte de garage",
+        "de": "Garagentor schließen",
+        "es": "Cerrar una puerta de garaje"
+      },
+      "description": {
+        "en": "Sends the close command to the chosen door.",
+        "fr": "Envoie l'ordre de fermeture à la porte choisie.",
+        "de": "Sendet den Schließen-Befehl an das gewählte Tor.",
+        "es": "Envía la orden de cierre a la puerta elegida."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Garage door",
+            "fr": "Porte de garage",
+            "de": "Garagentor",
+            "es": "Puerta de garaje"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "sent",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stop_door",
+      "label": {
+        "en": "Stop a garage door",
+        "fr": "Arrêter une porte de garage",
+        "de": "Garagentor stoppen",
+        "es": "Detener una puerta de garaje"
+      },
+      "description": {
+        "en": "Stops the door where it is.",
+        "fr": "Arrête la porte là où elle se trouve.",
+        "de": "Stoppt das Tor an der aktuellen Stelle.",
+        "es": "Detiene la puerta donde se encuentra."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Garage door",
+            "fr": "Porte de garage",
+            "de": "Garagentor",
+            "es": "Puerta de garaje"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "sent",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_door_light",
+      "label": {
+        "en": "Switch the door light",
+        "fr": "Allumer ou éteindre la lumière de la porte",
+        "de": "Torlicht schalten",
+        "es": "Encender o apagar la luz de la puerta"
+      },
+      "description": {
+        "en": "Turns the light of the door opener on or off.",
+        "fr": "Allume ou éteint la lumière de l'automatisme.",
+        "de": "Schaltet das Licht des Torantriebs ein oder aus.",
+        "es": "Enciende o apaga la luz del automatismo."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Garage door",
+            "fr": "Porte de garage",
+            "de": "Garagentor",
+            "es": "Puerta de garaje"
+          },
+          "required": true
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "Light",
+            "fr": "Lumière",
+            "de": "Licht",
+            "es": "Luz"
+          },
+          "required": true,
+          "default": "on",
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumée",
+                "de": "Ein",
+                "es": "Encendida"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteinte",
+                "de": "Aus",
+                "es": "Apagada"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "sent",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "doors",
+      "label": {
+        "en": "Garage doors",
+        "fr": "Portes de garage",
+        "de": "Garagentore",
+        "es": "Puertas de garaje"
       },
-      "icon": "activity",
+      "description": {
+        "en": "State of each garage door with open, close and stop buttons.",
+        "fr": "État de chaque porte de garage avec boutons ouvrir, fermer, stop.",
+        "de": "Zustand jedes Garagentors mit Öffnen-, Schließen- und Stopp-Tasten.",
+        "es": "Estado de cada puerta de garaje con botones abrir, cerrar y parar."
+      },
+      "icon": "home",
       "action_timeout_seconds": 15
     }
   ]
